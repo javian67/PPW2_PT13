@@ -116,3 +116,11 @@ Route::get('/mail-preview', function () {
     // Tampilkan hasil render template langsung di browser
     return new ApplicationStatusMail($application, $status);
 });
+Route::get('/test-swagger', function() {
+    return view('vendor.l5-swagger.index', [
+        'documentation' => 'default',
+        'documentationTitle' => 'Test API',
+        'urlsToDocs' => ['default' => url('api/documentation/api-docs.json')],
+        'useAbsolutePath' => true
+    ]);
+});
